@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://u6nr1w0noa38"]
+
+[ext_resource type="Script" uid="uid://psbufr3a1i2i" path="res://scripts/core/multiplayer_charcore.gd" id="1_kx02h"]
+[ext_resource type="FontFile" uid="uid://4ifeumus77ib" path="res://BitcountSingle-VariableFont_CRSV,ELSH,ELXP,slnt,wght.ttf" id="2_88hsb"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ey63a"]
+font = ExtResource("2_88hsb")
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_88hsb"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath("Label:text")
+properties/2/spawn = true
+properties/2/replication_mode = 1
+
+[node name="MultiplayerChar" type="CharacterBody2D" unique_id=2047830281]
+script = ExtResource("1_kx02h")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1141413207]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1100355231]
+
+[node name="NameLabel" type="Label" parent="." unique_id=1171802005]
+offset_left = -18.0
+offset_top = -36.0
+offset_right = 21.0
+offset_bottom = -16.0
+text = "NAME"
+label_settings = SubResource("LabelSettings_ey63a")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=934345340]
+replication_config = SubResource("SceneReplicationConfig_88hsb")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1899088317]
