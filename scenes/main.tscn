@@ -1,14 +1,22 @@
 [gd_scene format=3 uid="uid://f8ktwpy5nje3"]
 
 [ext_resource type="PackedScene" uid="uid://b7woevgn22x47" path="res://scenes/characters/multiplayer_char_1.tscn" id="1_0wfyh"]
+[ext_resource type="Script" uid="uid://b5foy35x1mdci" path="res://scenes/main.gd" id="1_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://dec3t0r4sxru7" path="res://scenes/core/map.tscn" id="2_sugp2"]
 [ext_resource type="PackedScene" uid="uid://jjwbrqccm6iv" path="res://scenes/core/ui.tscn" id="3_sugp2"]
 
 [node name="main" type="Node2D" unique_id=124034028]
+script = ExtResource("1_jyhfs")
+
+[node name="Map" parent="." unique_id=1867616483 instance=ExtResource("2_sugp2")]
 
 [node name="MultiplayerChar1" parent="." unique_id=2047830281 instance=ExtResource("1_0wfyh")]
 position = Vector2(259, 103)
 
-[node name="Map" parent="." unique_id=1867616483 instance=ExtResource("2_sugp2")]
+[node name="UI" parent="MultiplayerChar1" unique_id=1390547712 instance=ExtResource("3_sugp2")]
+offset_left = -259.0
+offset_top = -103.0
+offset_right = -259.0
+offset_bottom = -103.0
 
-[node name="UI" parent="." unique_id=1390547712 instance=ExtResource("3_sugp2")]
+[connection signal="gui_input" from="MultiplayerChar1/UI" to="." method="_on_ui_gui_input"]

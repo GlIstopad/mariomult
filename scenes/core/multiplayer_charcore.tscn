@@ -24,6 +24,11 @@ script = ExtResource("1_kx02h")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1100355231]
 
+[node name="Camera2D" type="Camera2D" parent="AnimatedSprite2D" unique_id=1899088317]
+zoom = Vector2(3, 3)
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+
 [node name="NameLabel" type="Label" parent="." unique_id=1171802005]
 offset_left = -18.0
 offset_top = -36.0
@@ -31,8 +36,11 @@ offset_right = 21.0
 offset_bottom = -16.0
 text = "NAME"
 label_settings = SubResource("LabelSettings_ey63a")
+autowrap_mode = 1
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=934345340]
 replication_config = SubResource("SceneReplicationConfig_88hsb")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1899088317]
+[node name="Timer" type="Timer" parent="." unique_id=1880261378]
+process_callback = 0
+wait_time = 4.0

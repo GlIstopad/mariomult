@@ -33,11 +33,3 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_lwui1")
 placeholder_text = "Write your name"
 max_length = 15
 select_all_on_focus = true
-
-[node name="Button" type="Button" parent="GridContainer" unique_id=2069278344]
-layout_mode = 2
-text = "Exit to the game"
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=438751832]
-
-[node name="Parallax2D" type="Parallax2D" parent="Sprite2D" unique_id=1993442812]
